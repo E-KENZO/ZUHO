@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Top Up | 𝙇𝙐𝙁𝙁𝙔</title>
+<link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3003" alt="TONNY">
+    <div class="logo-text"><h1>𝙇𝙐𝙁𝙁𝙔</h1><p>Roblox Top Up</p></div>
+  </div>
+   <button onclick="openMenu()"
+  style="
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid white;
+  background:linear-gradient(120deg,#168BFA,#35C5F0,#B9F3FF);
+  color:white;
+  font-size:30px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  ">
+  ☰
+   </button>
+</header>
+  <div id="side-menu" class="side-menu">
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✕</a>
+  <a href="index.html">🏠 ទំព័រដើម</a>
+  <a href="roblox.html">🎮 Roblox</a>
+  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener">💬 support</a>
+  <a href="https://t.me/Bloxfruitreseller1230" target="_blank" rel="noopener">📞 ទំនាក់ទំនង</a>
+  </div>
+  <section>
+<section class="player-box" id="robloxLookup" style="background:#FF9800 !important; color:#FFD54F !important;">
+  <h2>ពិនិត្យឈ្មោះ Roblox</h2>
+  <p class="roblox-help"></p>
+  <input type="text" id="player-id" placeholder="បញ្ចូល Roblox Username" autocomplete="off" maxlength="20">
+  <button id="checkPlayerBtn" type="button">ស្វែងរកអ្នកប្រើប្រាស់</button>
+  <div id="loading" class="roblox-status" style="display:none">⏳ កំពុងស្វែងរក...</div>
+  <div id="lookupError" class="roblox-error" role="alert" style="display:none"></div>
+  <div id="player-info" class="player-info" style="display:none">
+    <img id="robloxAvatar" src="assets/icons/player.png" class="player-avatar" alt="Roblox Avatar">
+    <div class="player-detail">
+      <h3 id="player-name">Roblox User</h3>
+      <p>Username: <strong id="robloxUsername">-</strong></p>
+      <p>User ID: <strong id="player-id-show">-</strong></p>
+    </div>
+  </div>
+  <p class="roblox-verified" id="verifiedMessage" style="display:none">✓ បានផ្ទៀងផ្ទាត់គណនី Roblox រួចរាល់</p>
+</section>
+<section class="package-section" id="packageSection">
+  <h2>ជ្រើសរើសកញ្ចប់ Robux</h2>
+  <p class="roblox-help">មិនដាក់អាខោនដែរជាប់ select / kid </p>
+  <div class="package-grid" id="robuxPackages">
+    <button class="package-card" type="button" data-name="50 Robux" data-price="0.40"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>50 Robux</h3><p>$0.40</p></button>
+    <button class="package-card" type="button" data-name="100 Robux" data-price="0.80"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>100 Robux</h3><p>$0.80</p></button>
+    <button class="package-card" type="button" data-name="200 Robux" data-price="1.60"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>200 Robux</h3><p>$1.60</p></button>
+    <button class="package-card" type="button" data-name="300 Robux" data-price="2.40"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>300 Robux</h3><p>$2.40</p></button>
+    <button class="package-card" type="button" data-name="400 Robux" data-price="3.30"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>400 Robux</h3><p>$3.30</p></button>
+    <button class="package-card" type="button" data-name="500 Robux" data-price="3.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>500 Robux</h3><p>$3.99</p></button>
+    <button class="package-card" type="button" data-name="1000 Robux" data-price="7.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>1000 Robux</h3><p>$7.99</p></button>
+  </div>
+</section>
+<section id="paymentSection" class="payment-section">
+  <h2 class="payment-title">ជ្រើសរើស ធនាគារ</h2>
+  <div id="notifyBox" class="notify-box">
+    <span id="notifyText"></span>
+  </div>
+  <label class="pay-card"><img src="assets/icons/aba.png" class="pay-logo" alt="ABA"><div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div><input type="radio" name="payment" value="aba" checked></label>
+  <label class="pay-card"><img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA"><div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div><input type="radio" name="payment" value="acleda"></label>
+  <label class="pay-card"><img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR"><div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div><input type="radio" name="payment" value="khqr"></label>
+  <div class="summary-card">
+    <div class="summary-row">
+    <span id="selectedPackage">មិនទាន់ជ្រើសរើស</span>
+    <span id="selectedPrice">$0.00</span>
+</div>
+
+<div class="summary-row">
+    <span>Roblox Username</span>
+    <span id="summaryUsername">-</span>
+</div>
+
+</div>
+
+<div class="coupon-box"
+style="
+margin-top:20px;
+padding:18px;
+background:#ffffff;
+border:2px solid #6c2cff;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+">
+
+    <h3 style="margin-bottom:15px;color:#6c2cff;">
+        គូប៉ុង
+    </h3>
+
+    <input
+        type="text"
+        id="couponCode"
+        placeholder="Enter Coupon Code"
+        style="
+        width:100%;
+        height:50px;
+        padding:0 15px;
+        border:2px solid #ddd;
+        border-radius:12px;
+        font-size:16px;
+        margin-bottom:12px;
+        ">
+
+    <button
+    type="button"
+    id="applyCoupon"
+    style="
+    width:100%;
+    height:52px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#6c2cff,#8b5cf6);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .25s ease;
+    box-shadow:0 8px 18px rgba(108,44,255,.35);
+    margin-bottom:15px;
+    ">
+    <span id="couponBtnText">Apply</span>
+    </button>
+
+    <p id="couponMessage"></p>
+
+    <div style="display:flex;justify-content:space-between;margin-top:10px;color:#222;font-weight:bold;">
+        <span>បញ្ចុះតម្លៃ</span>
+        <span id="discountPrice">$0.00</span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:10px;color:#222;font-weight:bold;">
+        <span>តម្លៃ</span>
+        <span id="finalPrice">$0.00</span>
+    </div>
+
+</div>
+
+<button id="payNow" class="pay-btn" type="button">
+    បន្តបង់ប្រាក់
+</button>
+</section>
+
+<div id="khqrModal" class="khqr-modal">
+  <div class="khqr-sheet">
+    <button id="closeKhqr" class="close-khqr" type="button">✕</button>
+
+    <h2>ស្កែន QR ដើម្បីបង់លុយ</h2>
+
+    <img id="khqrImage"
+      src="assets/icons/aba-qr.jpg"
+      class="khqr-image"
+      alt="Payment QR">
+<div style="display:flex;justify-content:center;gap:10px;margin-top:18px;">
+
+<button
+type="button"
+onclick="saveQrCode()"
+style="
+padding:10px 18px;
+height:42px;
+border:none;
+border-radius:999px;
+background:linear-gradient(135deg,#168BFA,#35C5F0);
+color:#fff;
+font-size:14px;
+font-weight:700;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 10px rgba(22,139,250,.25);
+cursor:pointer;
+">
+រក្សាទុក QR
+</button>
+
+  <button
+    type="button"
+    onclick="window.open('https://t.me/Bloxfruitreseller1230','_blank')"
+    style="
+padding:10px 18px;
+height:42px;
+border:none;
+border-radius:999px;
+background:linear-gradient(135deg,#168BFA,#35C5F0);
+color:#fff;
+font-size:14px;
+font-weight:700;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 10px rgba(22,139,250,.25);
+cursor:pointer;
+">
+ផ្ញើវិក័យប័ត្រ
+</button>
+
+</div>
+ 
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 𝙇𝙐𝙁𝙁𝙔 Roblox Top Up. All Rights Reserved.</footer>
+
+  <script src="script.js"></script>
+<script src="coupon.js"></script>
+    <script src="effects.js"></script>
+</body>
+</html>
+  
