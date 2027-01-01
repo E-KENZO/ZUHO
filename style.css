@@ -10,7 +10,7 @@
 
 body{
     font-family:Arial,sans-serif;
-    background: linear-gradient(135deg, #FFD54F, #FF9800);
+    background: linear-gradient(135deg, #F2EBDD, #F2EBDD);
     color:#fff;
     overflow-x:hidden;
     min-height:100vh;
@@ -472,7 +472,7 @@ font-size:17px;
 
     padding:14px 18px;
 
-    background:linear-gradient(120deg,#FFD54F 0%,#FF9800 50%,#B9F3FF 100%) !important;
+    background:linear-gradient(120deg,#F2EBDD 0%,#F2EBDD 50%,#F2EBDD 100%) !important;
 
     border-radius:0 0 22px 22px;
 
@@ -770,7 +770,7 @@ font-size:17px;
 
 .site-footer{
     margin-top:0;
-    background: linear-gradient(135deg, #FFD54F, #FF9800);
+    background: linear-gradient(135deg, #F2EBDD, #F2EBDS);
     color:#fff;
     text-align:center;
     padding:25px 20px;
