@@ -2022,7 +2022,7 @@ body .header .menu-btn {
     height: 52px !important;
     min-width: 52px;
     border-radius: 50% !important;
-    background: #168BFA !important;
+    background: #F2EBDD !important;
     border: 3px solid #fff !important;
     display: flex !important;
     flex-direction: column;
@@ -2086,9 +2086,9 @@ button.menu-btn img {
     border-radius: 50% !important;
     background: linear-gradient(
         120deg,
-        #168BFA,
-        #35C5F0,
-        #B9F3FF
+        #F2EBDD,
+        #F2EBDD,
+        #F2EBDD,
     ) !important;
     border: 2px solid white !important;
     display: flex !important;
