@@ -546,7 +546,7 @@ font-size:17px;
     width: 280px;
     height: 100vh;
     box-sizing: border-box;
-    background: #16213e;
+    background: #F2EBDD;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
     z-index: 9999;
