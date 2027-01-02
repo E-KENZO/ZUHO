@@ -328,9 +328,9 @@ function initBanner() {
   }
 
   const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3001',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3000',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3002'
+    'https://i.ibb.co/VYQyX0wg/file-00000000b4009211a17b0f681cb2f14a.png',
+    'https://i.ibb.co/HLFC62D7/file-0000000018a892119dcded9560d0a585.png',
+    'https://i.ibb.co/Gvs7cdY5/file-00000000ad6492118f1efecb03feae35.png'
   ];
 
   const dots = Array.from(document.querySelectorAll('.dot'));
