@@ -329,8 +329,8 @@ function initBanner() {
 
   const bannerImages = [
     'https://i.ibb.co/TMbXzDW4/file-00000000b4009211a17b0f681cb2f14a.png',
-    'https://i.ibb.co/HLFC62D7/file-0000000018a892119dcded9560d0a585.png',
-    'https://i.ibb.co/Gvs7cdY5/file-00000000ad6492118f1efecb03feae35.png'
+    'https://i.ibb.co/PsmMKYZx/file-0000000018a892119dcded9560d0a585.png',
+    'https://i.ibb.co/JRxn5c6s/file-00000000ad6492118f1efecb03feae35.png'
   ];
 
   const dots = Array.from(document.querySelectorAll('.dot'));
